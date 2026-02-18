@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-900 text-slate-100 font-sans;
+  }
+}
+
+@layer components {
+  .custom-node {
+    @apply w-60 bg-slate-800/80 border border-slate-700/50 rounded-xl shadow-lg backdrop-blur-md overflow-hidden transition-all duration-200 hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/10;
+  }
+  
+  .custom-node-header {
+    @apply px-4 py-3 bg-slate-900/60 font-semibold text-sm text-slate-100 border-b border-slate-700/50 flex items-center justify-between;
+  }
+  
+  .custom-node-body {
+    @apply p-4 flex flex-col gap-3;
+  }
+
+  .custom-node label {
+    @apply flex flex-col gap-1.5 text-xs text-slate-400;
+  }
+
+  .custom-node input,
+  .custom-node select,
+  .custom-node textarea {
+    @apply w-full px-3 py-2 bg-slate-900/40 border border-slate-700/30 rounded-md text-slate-100 text-sm transition-colors focus:outline-none focus:border-indigo-500 focus:bg-slate-800/60;
+  }
+}
