@@ -1,0 +1,60 @@
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+.env
+
+# Python
+_# ------------------------------
+# Backend - Python cache
+# ------------------------------
+backend/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+
+# ------------------------------
+# Backend - Virtual environments
+# ------------------------------
+backend/venv/
+backend/.venv/
+backend/env/
+
+# ------------------------------
+# Backend - Environment variables
+# ------------------------------
+backend/.env
+backend/.env.*
+backend/*.env
+
+# ------------------------------
+# Backend - Logs
+# ------------------------------
+backend/*.log
+
+# ------------------------------
+# Backend - SQLite databases
+# ------------------------------
+backend/*.sqlite3
+backend/*.db
+
+# ------------------------------
+# Backend - Build / Distribution
+# ------------------------------
+backend/build/
+backend/dist/
+backend/*.egg-info/
+
+# ------------------------------
+# Backend - Pytest / coverage
+# ------------------------------
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
+
+# ------------------------------
+# Editor / OS (global)
+# ------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
