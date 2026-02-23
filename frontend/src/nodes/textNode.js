@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Position } from 'reactflow';
 import { BaseNode } from './BaseNode';
+import { MdTextFields } from 'react-icons/md';
 
 export const TextNode = ({ id, data }) => {
   const [currText, setCurrText] = useState(data?.text || '{{input}}');
@@ -21,7 +22,7 @@ export const TextNode = ({ id, data }) => {
       type: 'target',
       position: Position.Left,
       id: `${id}-${varName}`,
-      style: { top: `${(index + 1) * 20 + 50}px` } // Simple dynamic positioning
+      style: { top: `${(index + 1) * 20 + 50}px` }
     }));
 
     // Always include the output handle
@@ -35,13 +36,12 @@ export const TextNode = ({ id, data }) => {
 
     // 2. Auto-resize
     if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto'; // Reset to count lines correctly
-      const newHeight = Math.max(140, textareaRef.current.scrollHeight + 50); // Min height + padding
-      const newWidth = Math.max(240, Math.min(600, currText.length * 8 + 50)); // Crude width estimation
+      textareaRef.current.style.height = 'auto';
+      const newHeight = Math.max(140, textareaRef.current.scrollHeight + 50);
+      const newWidth = Math.max(240, Math.min(600, currText.length * 8 + 50));
       setDimensions({ width: newWidth, height: newHeight });
     }
     
-    // Update data for backend
     data.text = currText;
 
   }, [currText, id, data]);
@@ -55,6 +55,7 @@ export const TextNode = ({ id, data }) => {
       id={id}
       data={data}
       title="Text"
+      icon={MdTextFields}
       handles={handles}
       style={{ width: dimensions.width, height: dimensions.height }}
     >

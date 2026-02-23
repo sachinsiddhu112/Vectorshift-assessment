@@ -1,6 +1,7 @@
 // transformNode.js
 import { Position } from 'reactflow';
 import { BaseNode } from './BaseNode';
+import { MdTransform } from 'react-icons/md';
 
 export const TransformNode = ({ id, data }) => {
   return (
@@ -8,6 +9,7 @@ export const TransformNode = ({ id, data }) => {
       id={id}
       data={data}
       title="Transform"
+      icon={MdTransform}
       handles={[
         { type: 'target', position: Position.Left, id: `${id}-input` },
         { type: 'source', position: Position.Right, id: `${id}-transformed` }

@@ -1,6 +1,7 @@
 // databaseNode.js
 import { Position } from 'reactflow';
 import { BaseNode } from './BaseNode';
+import { AiOutlineDatabase } from 'react-icons/ai';
 
 export const DatabaseNode = ({ id, data }) => {
   return (
@@ -8,6 +9,7 @@ export const DatabaseNode = ({ id, data }) => {
       id={id}
       data={data}
       title="Database"
+      icon={AiOutlineDatabase}
       handles={[
         { type: 'target', position: Position.Left, id: `${id}-query-params` },
         { type: 'source', position: Position.Right, id: `${id}-results` }

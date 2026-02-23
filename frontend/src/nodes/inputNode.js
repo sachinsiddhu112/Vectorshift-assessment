@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Position } from 'reactflow';
 import { BaseNode } from './BaseNode';
+import { FiDownload } from 'react-icons/fi';
 
 export const InputNode = ({ id, data }) => {
   const [currName, setCurrName] = useState(data?.inputName || id.replace('customInput-', 'input_'));
@@ -24,7 +25,9 @@ export const InputNode = ({ id, data }) => {
       handles={[
         { type: 'source', position: Position.Right, id: `${id}-value`, style: {}}
       ]}
+      icon={FiDownload}
     >
+      <img src ={FiDownload} alt = "" />
       <label>
         Name:
         <input 

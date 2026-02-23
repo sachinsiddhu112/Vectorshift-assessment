@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Position } from 'reactflow';
 import { BaseNode } from './BaseNode';
+import { FiUpload } from 'react-icons/fi';
 
 export const OutputNode = ({ id, data }) => {
   const [currName, setCurrName] = useState(data?.outputName || id.replace('customOutput-', 'output_'));
@@ -21,6 +22,7 @@ export const OutputNode = ({ id, data }) => {
       id={id}
       data={data}
       title="Output"
+      icon={FiUpload}
       handles={[
         { type: 'target', position: Position.Left, id: `${id}-value` }
       ]}

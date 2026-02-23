@@ -1,6 +1,7 @@
 // mergeNode.js
 import { Position } from 'reactflow';
 import { BaseNode } from './BaseNode';
+import { BiMerge } from 'react-icons/bi';
 
 export const MergeNode = ({ id, data }) => {
   return (
@@ -8,6 +9,7 @@ export const MergeNode = ({ id, data }) => {
       id={id}
       data={data}
       title="Merge"
+      icon={BiMerge}
       handles={[
         { type: 'target', position: Position.Left, id: `${id}-input1`, style: { top: '30%' } },
         { type: 'target', position: Position.Left, id: `${id}-input2`, style: { top: '70%' } },
