@@ -7,16 +7,22 @@ export const ReplaceNodeModal = ({ isOpen, onSelect, onCancel, currentType }) =>
   const options = NODE_TYPES_CONFIG.filter((n) => n.type !== currentType);
 
   return (
-    <div style={{
-      position: 'fixed', inset: 0, zIndex: 9999,
-      backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-    }}>
-      <div style={{
-        background: '#1e293b', border: '1px solid rgba(148,163,184,0.2)',
-        borderRadius: '16px', padding: '28px', maxWidth: '420px', width: '90%',
-        boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
-      }}>
+    <div 
+      style={{
+        position: 'fixed', inset: 0, zIndex: 9999,
+        backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}
+      onClick={onCancel}
+    >
+      <div 
+        style={{
+          background: '#1e293b', border: '1px solid rgba(148,163,184,0.2)',
+          borderRadius: '16px', padding: '28px', maxWidth: '420px', width: '90%',
+          boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <h2 style={{ margin: 0, color: '#f1f5f9', fontSize: '18px', fontWeight: 600 }}>Replace Node With</h2>
           <button onClick={onCancel} style={{ background: 'transparent', border: 'none', color: '#94a3b8', fontSize: '22px', cursor: 'pointer', lineHeight: 1 }}>×</button>

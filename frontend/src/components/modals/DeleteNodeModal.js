@@ -6,16 +6,22 @@ export const DeleteNodeModal = ({ isOpen, onConfirm, onCancel, isConnected }) =>
   if (!isOpen) return null;
 
   return (
-    <div style={{
-      position: 'fixed', inset: 0, zIndex: 9999,
-      backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-    }}>
-      <div style={{
-        background: '#1e293b', border: '1px solid rgba(148,163,184,0.2)',
-        borderRadius: '16px', padding: '28px', maxWidth: '380px', width: '90%',
-        boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
-      }}>
+    <div 
+      style={{
+        position: 'fixed', inset: 0, zIndex: 9999,
+        backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}
+      onClick={onCancel}
+    >
+      <div 
+        style={{
+          background: '#1e293b', border: '1px solid rgba(148,163,184,0.2)',
+          borderRadius: '16px', padding: '28px', maxWidth: '380px', width: '90%',
+          boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
         <h2 style={{ margin: '0 0 12px', color: '#f1f5f9', fontSize: '18px', fontWeight: 600 }}>Delete Node</h2>
 
         {isConnected && (

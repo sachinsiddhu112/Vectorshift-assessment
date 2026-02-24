@@ -61,17 +61,46 @@ export const useStore = create((set, get) => ({
     persistToLS(nodes, edges, get().nodeCount);
   },
 
+  clearGraph: () => {
+    set({ nodes: [], edges: [], nodeCount: 0 });
+    try {
+      localStorage.removeItem('pipeline_graph');
+    } catch (_) {}
+  },
+
   replaceNode: (oldNodeId, newType) => {
     const oldNode = get().nodes.find((n) => n.id === oldNodeId);
     if (!oldNode) return;
+
+    const { NODE_TYPES_CONFIG } = require('../config/nodeConfig');
+    const newConfig = NODE_TYPES_CONFIG.find(c => c.type === newType);
+    
     const newNode = {
       id: oldNodeId,
       type: newType,
       position: oldNode.position,
       data: { id: oldNodeId, nodeType: newType, nodeNum: oldNode.data?.nodeNum },
     };
+
+    // Edge remapping logic
+    const edges = get().edges.map((edge) => {
+      if (edge.source === oldNodeId) {
+        return { 
+          ...edge, 
+          sourceHandle: newConfig?.mainOutput ? `${oldNodeId}-${newConfig.mainOutput}` : edge.sourceHandle 
+        };
+      }
+      if (edge.target === oldNodeId) {
+        return { 
+          ...edge, 
+          targetHandle: newConfig?.mainInput ? `${oldNodeId}-${newConfig.mainInput}` : edge.targetHandle 
+        };
+      }
+      return edge;
+    });
+
     const nodes = get().nodes.map((n) => (n.id === oldNodeId ? newNode : n));
-    set({ nodes });
-    persistToLS(nodes, get().edges, get().nodeCount);
+    set({ nodes, edges });
+    persistToLS(nodes, edges, get().nodeCount);
   },
 }));
